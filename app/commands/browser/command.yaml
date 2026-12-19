@@ -1,0 +1,114 @@
+# Команды Мурзика. Кроссплатформенный формат:
+# action: cli — запуск программы; для каждой ОС свой блок windows / linux / macos.
+# Если блока для текущей ОС нет — команда на ней просто недоступна.
+# В cli_args можно использовать {dir} — путь к папке этой команды.
+list:
+- command:
+    action: cli
+    windows:
+      cli_cmd: "cmd"
+      cli_args: ["/C", "start", "", "https://www.google.com"]
+    linux:
+      cli_cmd: "xdg-open"
+      cli_args: ["https://www.google.com"]
+    macos:
+      cli_cmd: "open"
+      cli_args: ["https://www.google.com"]
+  voice:
+    sounds:
+    - ok1
+    - ok2
+    - ok3
+  phrases:
+  - "открой браузер"
+  - "открой хром"
+  - "гугл хром"
+
+- command:
+    action: cli
+    windows:
+      cli_cmd: "taskkill"
+      cli_args: ["/F", "/IM", "chrome.exe", "/IM", "msedge.exe", "/IM", "firefox.exe", "/IM", "brave.exe", "/IM", "opera.exe", "/IM", "vivaldi.exe"]
+    linux:
+      cli_cmd: "sh"
+      cli_args: ["-c", "pkill -x chrome; pkill -x google-chrome; pkill -x chromium; pkill -x firefox; pkill -x brave; pkill -x opera; pkill -x vivaldi-bin; pkill -x msedge; true"]
+    macos:
+      cli_cmd: "sh"
+      cli_args: ["-c", "pkill -x \"Google Chrome\"; pkill -x Safari; pkill -x firefox; pkill -x \"Microsoft Edge\"; pkill -x \"Brave Browser\"; pkill -x Opera; pkill -x Vivaldi; true"]
+  voice:
+    sounds:
+    - ok1
+    - ok2
+    - ok3
+    - ok4
+  phrases:
+  - "закрой все браузеры"
+  - "закрой браузер"
+  - "выключи браузер"
+  - "убери браузер"
+
+- command:
+    action: cli
+    windows:
+      cli_cmd: "cmd"
+      cli_args: ["/C", "start", "", "http://google.com"]
+    linux:
+      cli_cmd: "xdg-open"
+      cli_args: ["http://google.com"]
+    macos:
+      cli_cmd: "open"
+      cli_args: ["http://google.com"]
+  voice:
+    sounds:
+    - ok1
+    - ok2
+    - ok3
+    - ok4
+  phrases:
+  - "открой гугл"
+  - "запусти гугл"
+  - "перейди в гугл"
+
+- command:
+    action: cli
+    windows:
+      cli_cmd: "cmd"
+      cli_args: ["/C", "start", "", "http://youtube.com"]
+    linux:
+      cli_cmd: "xdg-open"
+      cli_args: ["http://youtube.com"]
+    macos:
+      cli_cmd: "open"
+      cli_args: ["http://youtube.com"]
+  voice:
+    sounds:
+    - ok1
+    - ok2
+    - ok3
+    - ok4
+  phrases:
+  - "открой ютуб"
+  - "ютуб"
+  - "запусти ютуб"
+
+- command:
+    action: cli
+    windows:
+      cli_cmd: "cmd"
+      cli_args: ["/C", "start", "", "https://translate.google.com"]
+    linux:
+      cli_cmd: "xdg-open"
+      cli_args: ["https://translate.google.com"]
+    macos:
+      cli_cmd: "open"
+      cli_args: ["https://translate.google.com"]
+  voice:
+    sounds:
+    - ok1
+    - ok2
+    - ok3
+    - ok4
+  phrases:
+  - "открой переводчик"
+  - "переводчик"
+  - "запусти переводчик"

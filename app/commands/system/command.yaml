@@ -1,0 +1,181 @@
+# Команды Мурзика. Кроссплатформенный формат:
+# action: cli — запуск программы; для каждой ОС свой блок windows / linux / macos.
+# Если блока для текущей ОС нет — команда на ней просто недоступна.
+# В cli_args можно использовать {dir} — путь к папке этой команды.
+list:
+- command:
+    action: cli
+    windows:
+      cli_cmd: "powershell"
+      cli_args: ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", "(New-Object -ComObject Shell.Application).MinimizeAll()"]
+    linux:
+      cli_cmd: "sh"
+      cli_args: ["-c", "wmctrl -k on || xdotool key super+d"]
+    macos:
+      cli_cmd: "osascript"
+      cli_args: ["-e", "tell application \"System Events\" to set visible of every process whose visible is true and name is not \"Finder\" to false"]
+  voice:
+    sounds:
+    - ok1
+    - ok2
+    - ok3
+  phrases:
+  - "сверни все окна"
+  - "сверни окна"
+
+- command:
+    action: cli
+    windows:
+      cli_cmd: "powershell"
+      cli_args: ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", "Clear-RecycleBin -Force -ErrorAction SilentlyContinue"]
+    linux:
+      cli_cmd: "sh"
+      cli_args: ["-c", "gio trash --empty || trash-empty"]
+    macos:
+      cli_cmd: "osascript"
+      cli_args: ["-e", "tell application \"Finder\" to empty trash"]
+  voice:
+    sounds:
+    - ok1
+    - ok2
+    - ok3
+  phrases:
+  - "очисти корзину"
+  - "почисти корзину"
+  - "очистка корзины"
+
+- command:
+    action: cli
+    windows:
+      cli_cmd: "cmd"
+      cli_args: ["/C", "start", "", "taskmgr"]
+    linux:
+      cli_cmd: "sh"
+      cli_args: ["-c", "gnome-system-monitor || plasma-systemmonitor || ksysguard || xfce4-taskmanager || mate-system-monitor || lxtask"]
+    macos:
+      cli_cmd: "open"
+      cli_args: ["-a", "Activity Monitor"]
+  voice:
+    sounds:
+    - ok1
+    - ok2
+    - ok3
+  phrases:
+  - "запусти диспетчер задач"
+  - "открой диспетчер задач"
+  - "диспетчер задач"
+
+- command:
+    action: cli
+    windows:
+      cli_cmd: "cmd"
+      cli_args: ["/C", "start", "", "ms-screenclip:"]
+    linux:
+      cli_cmd: "sh"
+      cli_args: ["-c", "gnome-screenshot || spectacle -b || flameshot full -p \"$HOME/Pictures\" || scrot \"$HOME/Pictures/mur4ik-%Y%m%d-%H%M%S.png\" || grim \"$HOME/Pictures/mur4ik-$(date +%s).png\""]
+    macos:
+      cli_cmd: "sh"
+      cli_args: ["-c", "screencapture \"$HOME/Desktop/mur4ik-$(date +%Y%m%d-%H%M%S).png\""]
+  voice:
+    sounds:
+    - ok1
+    - ok2
+    - ok3
+  phrases:
+  - "сделай скриншот"
+  - "сделай снимок экрана"
+  - "сними экран"
+
+- command:
+    action: cli
+    windows:
+      cli_cmd: "rundll32.exe"
+      cli_args: ["user32.dll,LockWorkStation"]
+    linux:
+      cli_cmd: "sh"
+      cli_args: ["-c", "loginctl lock-session || xdg-screensaver lock"]
+    macos:
+      cli_cmd: "pmset"
+      cli_args: ["displaysleepnow"]
+  voice:
+    sounds:
+    - ok1
+    - ok2
+    - ok3
+    - ok4
+  phrases:
+  - "заблокируй компьютер"
+  - "заблокируй комп"
+
+- command:
+    action: cli
+    windows:
+      cli_cmd: "rundll32.exe"
+      cli_args: ["powrprof.dll,SetSuspendState", "0,1,0"]
+    linux:
+      cli_cmd: "systemctl"
+      cli_args: ["suspend"]
+    macos:
+      cli_cmd: "pmset"
+      cli_args: ["sleepnow"]
+  voice:
+    sounds:
+    - ok1
+    - ok2
+    - ok3
+    - ok4
+  phrases:
+  - "спящий режим"
+  - "ждущий режим"
+  - "иди поспи"
+
+- command:
+    action: cli
+    windows:
+      cli_cmd: "powershell"
+      cli_args: ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{dir}/scripts/clipboard.ps1"]
+    linux:
+      cli_cmd: "sh"
+      cli_args: ["-c", "copyq toggle || gpaste-client ui"]
+  voice:
+    sounds:
+    - ok1
+    - ok2
+    - ok3
+  phrases:
+  - "открой буфер обмена"
+  - "покажи буфер обмена"
+  - "запусти буфер обмена"
+  - "буфер обмена"
+
+- command:
+    action: cli
+    windows:
+      cli_cmd: "powershell"
+      cli_args: ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{dir}/scripts/language.ps1"]
+    linux:
+      cli_cmd: "sh"
+      cli_args: ["-c", "xkb-switch -n || xdotool key super+space"]
+    macos:
+      cli_cmd: "osascript"
+      cli_args: ["-e", "tell application \"System Events\" to key code 49 using {control down}"]
+  voice:
+    sounds:
+    - ok1
+    - ok2
+    - ok3
+  phrases:
+  - "смени раскладку"
+  - "поменяй раскладку"
+  - "смени язык"
+  - "поменяй язык"
+  - "переключи на русский"
+  - "переключи на английский"
+  - "смени раскладку на русскую"
+  - "поменяй раскладку на русскую"
+  - "поменяй раскладку на английскую"
+  - "смени раскладку на английскую"
+  - "смени язык на русский"
+  - "поменяй язык на русский"
+  - "смени язык на английский"
+  - "поменяй язык на английский"

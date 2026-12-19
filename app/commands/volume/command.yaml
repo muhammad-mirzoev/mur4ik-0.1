@@ -1,0 +1,138 @@
+# Команды Мурзика. Кроссплатформенный формат:
+# action: cli — запуск программы; для каждой ОС свой блок windows / linux / macos.
+# Если блока для текущей ОС нет — команда на ней просто недоступна.
+# В cli_args можно использовать {dir} — путь к папке этой команды.
+list:
+- command:
+    action: cli
+    windows:
+      cli_cmd: "powershell"
+      cli_args: ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{dir}/scripts/volume.ps1", "-Mute"]
+    linux:
+      cli_cmd: "sh"
+      cli_args: ["-c", "pactl set-sink-mute @DEFAULT_SINK@ 1 || amixer -q set Master mute"]
+    macos:
+      cli_cmd: "osascript"
+      cli_args: ["-e", "set volume output muted true"]
+  voice:
+    sounds:
+    - ok1
+    - ok2
+    - ok3
+    - ok4
+  phrases:
+  - "выключи звук"
+  - "беззвучный режим"
+  - "режим без звука"
+  - "отключи звук"
+
+- command:
+    action: cli
+    windows:
+      cli_cmd: "powershell"
+      cli_args: ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{dir}/scripts/volume.ps1", "-Unmute"]
+    linux:
+      cli_cmd: "sh"
+      cli_args: ["-c", "pactl set-sink-mute @DEFAULT_SINK@ 0 || amixer -q set Master unmute"]
+    macos:
+      cli_cmd: "osascript"
+      cli_args: ["-e", "set volume output muted false"]
+  voice:
+    sounds:
+    - ok1
+    - ok2
+    - ok3
+    - ok4
+  phrases:
+  - "включи звук"
+  - "режим со звуком"
+  - "верни звук"
+
+- command:
+    action: cli
+    windows:
+      cli_cmd: "powershell"
+      cli_args: ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{dir}/scripts/volume.ps1", "-Level", "25"]
+    linux:
+      cli_cmd: "sh"
+      cli_args: ["-c", "pactl set-sink-volume @DEFAULT_SINK@ 25% || amixer -q set Master 25%"]
+    macos:
+      cli_cmd: "osascript"
+      cli_args: ["-e", "set volume output volume 25"]
+  voice:
+    sounds:
+    - ok1
+    - ok2
+    - ok3
+    - ok4
+  phrases:
+  - "звук на минимум"
+  - "громкость на минимум"
+  - "убавь звук"
+  - "сделай потише"
+  - "убавь громоксть"
+  - "поставь звук на минимум"
+  - "поставь громкость на минимум"
+  - "установи звук на минимум"
+  - "установи громкость на минимум"
+  - "минимальный уровень громкости"
+
+- command:
+    action: cli
+    windows:
+      cli_cmd: "powershell"
+      cli_args: ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{dir}/scripts/volume.ps1", "-Level", "50"]
+    linux:
+      cli_cmd: "sh"
+      cli_args: ["-c", "pactl set-sink-volume @DEFAULT_SINK@ 50% || amixer -q set Master 50%"]
+    macos:
+      cli_cmd: "osascript"
+      cli_args: ["-e", "set volume output volume 50"]
+  voice:
+    sounds:
+    - ok1
+    - ok2
+    - ok3
+    - ok4
+  phrases:
+  - "звук пятьдесят"
+  - "громкость пятьдесят"
+  - "поставь звук на пятьдесят"
+  - "поставь громкость на пятьдесят"
+  - "установи звук на пятьдесят"
+  - "установи громкость на пятьдесят"
+  - "громкость на середину"
+  - "средний уровень громкости"
+  - "поставь звук на середину"
+  - "установи громкость на середину"
+  - "средний уровень громкости"
+
+- command:
+    action: cli
+    windows:
+      cli_cmd: "powershell"
+      cli_args: ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{dir}/scripts/volume.ps1", "-Level", "100"]
+    linux:
+      cli_cmd: "sh"
+      cli_args: ["-c", "pactl set-sink-volume @DEFAULT_SINK@ 100% || amixer -q set Master 100%"]
+    macos:
+      cli_cmd: "osascript"
+      cli_args: ["-e", "set volume output volume 100"]
+  voice:
+    sounds:
+    - ok1
+    - ok2
+    - ok3
+    - ok4
+  phrases:
+  - "звук сто"
+  - "громкость сто"
+  - "поставь звук на сто"
+  - "поставь громкость на сто"
+  - "установи звук на сто"
+  - "установи громкость на сто"
+  - "громкость на максимум"
+  - "установи громкость на максимум"
+  - "звук на максимум"
+  - "полная громкость"
+  - "полный уровень громкости"

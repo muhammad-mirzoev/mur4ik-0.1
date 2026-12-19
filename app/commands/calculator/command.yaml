@@ -1,0 +1,49 @@
+# Команды Мурзика. Кроссплатформенный формат:
+# action: cli — запуск программы; для каждой ОС свой блок windows / linux / macos.
+# Если блока для текущей ОС нет — команда на ней просто недоступна.
+# В cli_args можно использовать {dir} — путь к папке этой команды.
+list:
+- command:
+    action: cli
+    windows:
+      cli_cmd: "cmd"
+      cli_args: ["/C", "start", "", "calc"]
+    linux:
+      cli_cmd: "sh"
+      cli_args: ["-c", "gnome-calculator || kcalc || galculator || qalculate-gtk || mate-calc || xcalc"]
+    macos:
+      cli_cmd: "open"
+      cli_args: ["-a", "Calculator"]
+  voice:
+    sounds:
+    - ok1
+    - ok2
+    - ok3
+  phrases:
+  - "включи калькулятор"
+  - "открой калькулятор"
+  - "покажи калькулятор"
+  - "запусти калькулятор"
+  - "калькулятор"
+
+- command:
+    action: cli
+    windows:
+      cli_cmd: "taskkill"
+      cli_args: ["/F", "/IM", "CalculatorApp.exe", "/IM", "calc.exe"]
+    linux:
+      cli_cmd: "sh"
+      cli_args: ["-c", "pkill -x gnome-calculator; pkill -x kcalc; pkill -x galculator; pkill -x qalculate-gtk; pkill -x mate-calc; pkill -x xcalc; true"]
+    macos:
+      cli_cmd: "osascript"
+      cli_args: ["-e", "tell application \"Calculator\" to quit"]
+  voice:
+    sounds:
+    - ok1
+    - ok2
+    - ok3
+  phrases:
+  - "закрой калькулятор"
+  - "отключи калькулятор"
+  - "выключи калькулятор"
+  - "убери калькулятор"

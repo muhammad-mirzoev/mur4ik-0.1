@@ -1,0 +1,26 @@
+[package]
+name = "mur4ik-gui"
+version = "0.1.0"
+description = "Мурзик (Mur4ik) — окно настроек голосового ассистента"
+authors = ["Mur4ik"]
+license = "CC-BY-NC-SA-4.0"
+edition = "2021"
+
+# Проект основан на Jarvis Voice Assistant (Abraham Tugalov, CC BY-NC-SA 4.0).
+# Подробности — в файле NOTICE.md в корне репозитория.
+
+[build-dependencies]
+tauri-build = { version = "1.5", features = [] }
+
+[dependencies]
+tauri = { version = "1.5", features = ["shell-open"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+platform-dirs = "0.3.0"
+pv_recorder = "1.1.2"
+peak_alloc = "0.2.0"
+
+[features]
+# this feature is used for production builds or when `devPath` points to the filesystem
+# DO NOT REMOVE!!
+custom-protocol = ["tauri/custom-protocol"]

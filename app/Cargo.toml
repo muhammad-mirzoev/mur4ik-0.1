@@ -1,0 +1,39 @@
+[package]
+name = "mur4ik-app"
+version = "0.1.0"
+description = "Мурзик (Mur4ik) — офлайн-голосовой ассистент"
+authors = ["Mur4ik"]
+license = "CC-BY-NC-SA-4.0"
+edition = "2021"
+build = "build.rs"
+
+# Проект основан на Jarvis Voice Assistant (Abraham Tugalov, CC BY-NC-SA 4.0).
+# Подробности — в файле NOTICE.md в корне репозитория.
+
+[dependencies]
+serde = { version = "1.0.164", features = ["derive"] }
+serde_json = "1.0.96"
+hound = "3.5.0"
+pv_recorder = "1.1.2"
+pv_porcupine = "2.2.1"
+seqdiff = "0.3.0"
+vosk = "0.2.0"
+rand = "0.8.5"
+rodio = "0.17.1"
+rustpotter = "2.0.0"
+log = "0.4.18"
+once_cell = "1.18.0"
+atomic_enum = "0.2.0"
+platform-dirs = "0.3.0"
+simple-log = "1.6.0"
+tray-icon = { version = "0.5.1" }
+winit = "0.28.6"
+image = "0.24.6"
+serde_yaml = "0.9.21"
+kira = "0.8.3"
+
+# GTK нужен трею на Linux (tray-icon использует GTK/AppIndicator)
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.16"
+
+[features]
