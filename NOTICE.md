@@ -4,10 +4,6 @@
 
 **Мурзик (Mur4ik)** основан на проекте **Cactus Voice Assistant**.
 
-- Автор оригинала: Abraham Tugalov
-- Репозиторий: https://github.com/Priler/jarvis
-- Лицензия оригинала: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-
 ## Лицензия Мурзика
 
 Мурзик распространяется на условиях той же лицензии — **CC BY-NC-SA 4.0** (полный текст в [LICENSE.txt](LICENSE.txt)). Это значит:
@@ -18,10 +14,8 @@
 
 ## Внесённые изменения
 
-Изменения относительно исходного проекта Jarvis:
-
 - брендинг, интерфейс и тексты заменены на «Мурзик / Mur4ik»; новая иконка и логотип;
-- активационная фраза «джарвис» → «мурзик»; удалены модели Rustpotter и Porcupine, обученные на слово «Jarvis»;
+- активационная фраза «мурзик»; удалены модели Rustpotter и Porcupine
 - команды переписаны с AutoHotkey (только Windows) на кроссплатформенный формат (блоки `windows` / `linux` / `macos`); добавлены PowerShell-скрипты для Windows;
 - трей, пути к ресурсам, подключение библиотеки Vosk и сборка переработаны для Windows, Linux и macOS;
 - удалена неиспользуемая зависимость `portaudio`;
